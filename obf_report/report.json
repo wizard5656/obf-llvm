@@ -1,0 +1,66 @@
+{
+  "run_configuration": {
+    "timestamp": "2026-03-20T05:50:31.630192Z",
+    "tool_version": "1.0.0",
+    "input_file": "tests/test_samples/hello.c",
+    "input_hash_sha256": "853aa4fb6842a99233cf80e929bf00f0b67345237585198a974353504badd466",
+    "input_size_bytes": 1354,
+    "output_file": "hello_obf",
+    "output_hash_sha256": "5fe236ea445a39de014d619b6f3bbcd8c64dbe388c69c736b26016c9df3f0d80",
+    "output_size_bytes": 144896,
+    "platform": "win",
+    "architecture": "x86_64",
+    "obfuscation_level": 3,
+    "cycles_requested": 1,
+    "cycles_completed": 1,
+    "random_seed": 1552365430,
+    "llvm_version": "clang version 22.1.1 (https://github.com/llvm/llvm-project fef02d48c08db859ef83f84232ed78bd9d1c323a)",
+    "passes_applied": [
+      "insn-sub",
+      "str-enc",
+      "bcf",
+      "cff",
+      "dead-code",
+      "func-split",
+      "data-obf",
+      "anti-debug-win"
+    ],
+    "elapsed_seconds": 0.504
+  },
+  "output_attributes": {
+    "size_delta_bytes": 143542,
+    "size_delta_percent": 10601.33,
+    "binary_format": "PE32+"
+  },
+  "obfuscation_statistics": {
+    "control_flow": {
+      "bcf_enabled": true,
+      "bcf_probability": 0.75,
+      "cff_enabled": true,
+      "dead_code_count": 10,
+      "function_splitting": true
+    },
+    "instruction_level": {
+      "substitution_enabled": true,
+      "mba_depth": 3
+    },
+    "string_obfuscation": {
+      "enabled": true,
+      "method": "all"
+    },
+    "anti_reversing": {
+      "anti_debug": true,
+      "anti_vm": false,
+      "patch_detection": false
+    },
+    "virtualization": {
+      "enabled": false,
+      "target_functions": []
+    }
+  },
+  "resistance_score": {
+    "score": 57,
+    "grade": "C"
+  },
+  "warnings": []
+}

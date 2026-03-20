@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBF-LLVM Obfuscation Report</title>
+<style>
+:root {
+    --bg: #0d1117; --bg2: #161b22; --bg3: #21262d;
+    --text: #e6edf3; --text2: #8b949e; --blue: #58a6ff;
+    --green: #3fb950; --orange: #d29922; --red: #f85149;
+    --purple: #bc8cff; --border: #30363d;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+        background:var(--bg); color:var(--text); padding:2rem; line-height:1.6; }
+.container { max-width:1200px; margin:0 auto; }
+h1 { font-size:2.5rem; background:linear-gradient(135deg,#667eea,#764ba2);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:.5rem; }
+.sub { color:var(--text2); margin-bottom:2rem; }
+.section { background:var(--bg2); border:1px solid var(--border); border-radius:12px;
+            padding:1.5rem; margin-bottom:1.5rem; }
+.section h2 { color:var(--blue); font-size:1.3rem; cursor:pointer; }
+.section h2:before { content:"▸ "; }
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+              gap:1rem; margin-top:1rem; }
+.stat { background:var(--bg3); border-radius:8px; padding:1rem; text-align:center; }
+.stat .val { font-size:2rem; font-weight:bold; color:var(--green); }
+.stat .lbl { color:var(--text2); font-size:.85rem; }
+.gauge { display:flex; align-items:center; justify-content:center; gap:2rem; padding:2rem; }
+.pass-tag { display:inline-block; background:var(--bg3); border:1px solid var(--border);
+             border-radius:4px; padding:2px 8px; margin:2px; font-size:.8rem; color:var(--blue); }
+.json { background:var(--bg3); border-radius:8px; padding:1rem; overflow:auto;
+         font-family:'Fira Code',monospace; font-size:.85rem; max-height:500px;
+         white-space:pre-wrap; color:var(--green); }
+.bar { display:flex; align-items:center; margin:.4rem 0; }
+.bar .label { width:180px; font-size:.85rem; color:var(--text2); }
+.bar .track { flex:1; background:var(--bg3); height:22px; border-radius:4px; overflow:hidden; }
+.bar .fill { height:100%; border-radius:4px; padding-left:6px; font-size:.75rem;
+              font-weight:bold; display:flex; align-items:center; }
+footer { text-align:center; color:var(--text2); padding:2rem 0; font-size:.8rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🛡 OBF-LLVM Report</h1>
+<p class="sub">Advanced Object File Obfuscation Analysis — 2026-03-20T05:50:31.630192Z</p>
+
+<div class="section">
+<h2>🎯 Resistance Score</h2>
+<div class="gauge">
+<svg width="200" height="200">
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#21262d" stroke-width="12"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#d29922" stroke-width="12"
+    stroke-linecap="round" stroke-dasharray="502" stroke-dashoffset="216"
+    transform="rotate(-90 100 100)"/>
+  <text x="100" y="105" text-anchor="middle" font-size="36" font-weight="bold" fill="#d29922">57</text>
+  <text x="100" y="130" text-anchor="middle" font-size="12" fill="#8b949e">/100</text>
+</svg>
+<div style="text-align:center">
+  <div style="font-size:4rem;font-weight:bold;color:#d29922">C</div>
+  <div style="color:var(--text2)">Protection Grade</div>
+</div>
+</div></div>
+
+<div class="section">
+<h2>📋 Configuration</h2>
+<div class="stat-grid">
+  <div class="stat"><div class="val">3</div><div class="lbl">Level</div></div>
+  <div class="stat"><div class="val">1</div><div class="lbl">Cycles</div></div>
+  <div class="stat"><div class="val">win</div><div class="lbl">Platform</div></div>
+  <div class="stat"><div class="val">8</div><div class="lbl">Passes</div></div>
+</div>
+<div style="margin-top:1rem"><span class="pass-tag">insn-sub</span><span class="pass-tag">str-enc</span><span class="pass-tag">bcf</span><span class="pass-tag">cff</span><span class="pass-tag">dead-code</span><span class="pass-tag">func-split</span><span class="pass-tag">data-obf</span><span class="pass-tag">anti-debug-win</span></div>
+</div>
+
+<div class="section">
+<h2>📊 Size Comparison</h2>
+<div class="stat-grid">
+  <div class="stat"><div class="val">1,354</div><div class="lbl">Input Size (bytes)</div></div>
+  <div class="stat"><div class="val">144,896</div><div class="lbl">Output Size (bytes)</div></div>
+  <div class="stat"><div class="val">10601.33%</div><div class="lbl">Size Change</div></div>
+  <div class="stat"><div class="val">PE32+</div><div class="lbl">Format</div></div>
+</div></div>
+
+<div class="section">
+<h2>🔐 Full Report JSON</h2>
+<div class="json">{
+  "run_configuration": {
+    "timestamp": "2026-03-20T05:50:31.630192Z",
+    "tool_version": "1.0.0",
+    "input_file": "tests/test_samples/hello.c",
+    "input_hash_sha256": "853aa4fb6842a99233cf80e929bf00f0b67345237585198a974353504badd466",
+    "input_size_bytes": 1354,
+    "output_file": "hello_obf",
+    "output_hash_sha256": "5fe236ea445a39de014d619b6f3bbcd8c64dbe388c69c736b26016c9df3f0d80",
+    "output_size_bytes": 144896,
+    "platform": "win",
+    "architecture": "x86_64",
+    "obfuscation_level": 3,
+    "cycles_requested": 1,
+    "cycles_completed": 1,
+    "random_seed": 1552365430,
+    "llvm_version": "clang version 22.1.1 (https://github.com/llvm/llvm-project fef02d48c08db859ef83f84232ed78bd9d1c323a)",
+    "passes_applied": [
+      "insn-sub",
+      "str-enc",
+      "bcf",
+      "cff",
+      "dead-code",
+      "func-split",
+      "data-obf",
+      "anti-debug-win"
+    ],
+    "elapsed_seconds": 0.504
+  },
+  "output_attributes": {
+    "size_delta_bytes": 143542,
+    "size_delta_percent": 10601.33,
+    "binary_format": "PE32+"
+  },
+  "obfuscation_statistics": {
+    "control_flow": {
+      "bcf_enabled": true,
+      "bcf_probability": 0.75,
+      "cff_enabled": true,
+      "dead_code_count": 10,
+      "function_splitting": true
+    },
+    "instruction_level": {
+      "substitution_enabled": true,
+      "mba_depth": 3
+    },
+    "string_obfuscation": {
+      "enabled": true,
+      "method": "all"
+    },
+    "anti_reversing": {
+      "anti_debug": true,
+      "anti_vm": false,
+      "patch_detection": false
+    },
+    "virtualization": {
+      "enabled": false,
+      "target_functions": []
+    }
+  },
+  "resistance_score": {
+    "score": 57,
+    "grade": "C"
+  },
+  "warnings": []
+}</div>
+</div>
+
+<footer>Generated by OBF-LLVM v1.0.0 | 2026-03-20 11:20:31</footer>
+</div></body></html>

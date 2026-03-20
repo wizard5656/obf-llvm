@@ -1,0 +1,101 @@
+name: OBF-LLVM CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LLVM 16
+        run: |
+          wget https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh 16
+          sudo apt-get install -y llvm-16-dev clang-16 lld-16
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -S . \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DLLVM_DIR=/usr/lib/llvm-16/lib/cmake/llvm
+
+      - name: Build
+        run: cmake --build build -j$(nproc)
+
+      - name: Install Python Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Test - Compile test sample
+        run: |
+          clang-16 -emit-llvm -c -O0 -Xclang -disable-O0-optnone \
+            tests/test_samples/hello.c -o /tmp/hello.bc
+
+      - name: Test - Instruction Substitution
+        run: |
+          opt-16 -load-pass-plugin build/lib/libinsn_sub.so \
+            -passes=insn-sub /tmp/hello.bc -o /tmp/hello_sub.bc
+
+      - name: Test - String Encryption
+        run: |
+          opt-16 -load-pass-plugin build/lib/libstr_enc.so \
+            -passes=str-enc /tmp/hello.bc -o /tmp/hello_str.bc
+
+      - name: Test - Bogus Control Flow
+        run: |
+          opt-16 -load-pass-plugin build/lib/libbcf.so \
+            -passes=bcf /tmp/hello.bc -o /tmp/hello_bcf.bc
+
+      - name: Test - Control Flow Flattening
+        run: |
+          opt-16 -load-pass-plugin build/lib/libcff.so \
+            -passes=cff /tmp/hello.bc -o /tmp/hello_cff.bc
+
+      - name: Test - Dead Code Injection
+        run: |
+          opt-16 -load-pass-plugin build/lib/libdead_code.so \
+            -passes=dead-code /tmp/hello.bc -o /tmp/hello_dead.bc
+
+      - name: Test - Link and run
+        run: |
+          llc-16 -filetype=obj /tmp/hello_sub.bc -o /tmp/hello.o
+          gcc /tmp/hello.o -o /tmp/hello_obf
+          /tmp/hello_obf | grep "Hello from OBF-LLVM!"
+
+      - name: Test - CLI (dry run)
+        run: |
+          python obfllvm.py --input tests/test_samples/hello.c \
+            --output /tmp/hello_out --level 3 --dry-run
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: obf-llvm-linux
+          path: build/lib/
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LLVM
+        run: choco install llvm --version=16.0.0 -y
+
+      - name: Configure CMake
+        run: cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Install Python Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Test - CLI (dry run)
+        run: |
+          python obfllvm.py --input tests/test_samples/hello.c `
+            --output hello_out.exe --platform win --level 2 --dry-run

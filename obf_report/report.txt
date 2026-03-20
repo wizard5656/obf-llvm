@@ -1,0 +1,29 @@
+============================================================
+  OBF-LLVM Obfuscation Report
+============================================================
+
+  Timestamp     : 2026-03-20T05:50:31.630192Z
+  Tool Version  : 1.0.0
+  Input File    : tests/test_samples/hello.c
+  Input SHA256  : 853aa4fb6842a99233cf80e929bf00f0b67345237585198a974353504badd466
+  Input Size    : 1,354 bytes
+  Output File   : hello_obf
+  Output SHA256 : 5fe236ea445a39de014d619b6f3bbcd8c64dbe388c69c736b26016c9df3f0d80
+  Output Size   : 144,896 bytes
+  Size Delta    : +143,542 bytes (10601.33%)
+  Platform      : win
+  Architecture  : x86_64
+  Level         : 3
+  Cycles        : 1
+  Seed          : 1552365430
+  LLVM Version  : clang version 22.1.1 (https://github.com/llvm/llvm-project fef02d48c08db859ef83f84232ed78bd9d1c323a)
+  Binary Format : PE32+
+  Elapsed       : 0.504s
+
+------------------------------------------------------------
+  RESISTANCE SCORE: 57/100  (Grade: C)
+------------------------------------------------------------
+
+  Passes Applied: insn-sub, str-enc, bcf, cff, dead-code, func-split, data-obf, anti-debug-win
+
+============================================================

@@ -1,0 +1,164 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{collberg1997taxonomy}
+\citation{bsa2018global}
+\citation{eagle2011ida}
+\citation{ghidra2019nsa}
+\citation{kvroustek2017retdec}
+\citation{collberg1997taxonomy}
+\citation{barak2001possibility}
+\citation{lattner2004llvm}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-A}}Motivation and Contributions}{1}{subsection.1.1}\protected@file@percent }
+\citation{collberg1997taxonomy}
+\citation{barak2001possibility}
+\citation{goldwasser2007best}
+\citation{junod2015obfuscator}
+\citation{banescu2016code}
+\citation{cadar2008klee}
+\citation{naville2019hikari}
+\citation{collberg2012tigress}
+\citation{vmprotect2023}
+\citation{themida2023}
+\citation{rolles2009unpacking,kinder2012static}
+\citation{wang2001software}
+\citation{laszlo2009obfuscating}
+\citation{collberg1998manufacturing}
+\citation{moser2007limits}
+\citation{zhou2007information}
+\citation{eyrolles2016obfuscation}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-B}}Paper Organization}{2}{subsection.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Theoretical Foundations}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}LLVM-Based Obfuscation}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Source-Level and Binary-Level Approaches}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Control Flow Obfuscation}{2}{subsection.2.4}\protected@file@percent }
+\citation{sharif2008impeding}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Data and String Obfuscation}{3}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Positioning of OBF-LLVM}{3}{subsection.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}System Architecture}{3}{section.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces OBF-LLVM system architecture showing the four principal layers: CLI orchestrator, LLVM pass pipeline, runtime support, and report generation subsystem.}}{3}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:architecture}{{1}{3}{OBF-LLVM system architecture showing the four principal layers: CLI orchestrator, LLVM pass pipeline, runtime support, and report generation subsystem}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Design Principles}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}CLI Orchestrator}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Pipeline Execution Model}{3}{subsection.3.3}\protected@file@percent }
+\citation{zhou2007information,eyrolles2016obfuscation}
+\citation{wang2001software}
+\citation{collberg1998manufacturing}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces End-to-end obfuscation pipeline from source compilation through multi-cycle pass application to final binary output with report generation.}}{4}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:pipeline}{{2}{4}{End-to-end obfuscation pipeline from source compilation through multi-cycle pass application to final binary output with report generation}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Report Generation}{4}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Instruction-Level Obfuscation}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}MBA Substitution Rules}{4}{subsection.4.1}\protected@file@percent }
+\newlabel{eq:add}{{1}{4}{MBA Substitution Rules}{equation.1}{}}
+\newlabel{eq:sub}{{2}{4}{MBA Substitution Rules}{equation.2}{}}
+\newlabel{eq:xor}{{3}{4}{MBA Substitution Rules}{equation.3}{}}
+\newlabel{eq:and}{{4}{4}{MBA Substitution Rules}{equation.4}{}}
+\newlabel{eq:or}{{5}{4}{MBA Substitution Rules}{equation.5}{}}
+\newlabel{eq:add2}{{6}{4}{MBA Substitution Rules}{equation.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Recursive Depth Analysis}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Implementation Details}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Control Flow Obfuscation}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Bogus Control Flow (BCF)}{4}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Bogus control flow insertion: an opaque predicate introduces a statically plausible but never-taken path containing junk instructions.}}{4}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:bcf}{{3}{4}{Bogus control flow insertion: an opaque predicate introduces a statically plausible but never-taken path containing junk instructions}{figure.caption.3}{}}
+\citation{wang2001software,laszlo2009obfuscating}
+\citation{mccabe1976complexity}
+\citation{lattner2004llvm}
+\citation{sharif2008impeding}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Bogus Control Flow Insertion}}{5}{algorithm.1}\protected@file@percent }
+\newlabel{alg:bcf}{{1}{5}{Bogus Control Flow Insertion}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Control Flow Flattening (CFF)}{5}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Control flow flattening transformation: structured control flow (a) is converted to a dispatcher-based state machine (b) where all blocks are switch cases.}}{5}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:cff}{{4}{5}{Control flow flattening transformation: structured control flow (a) is converted to a dispatcher-based state machine (b) where all blocks are switch cases}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Dead Code Injection}{5}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Function Splitting}{5}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Data Protection}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}String Encryption}{5}{subsection.6.1}\protected@file@percent }
+\citation{chen2008towards}
+\citation{raffetseder2007detecting}
+\citation{vmprotect2023,rolles2009unpacking}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Compile-time string encryption workflow: strings are encrypted during compilation and decrypted at runtime by auto-generated stubs.}}{6}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:strenc}{{5}{6}{Compile-time string encryption workflow: strings are encrypted during compilation and decrypted at runtime by auto-generated stubs}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Data Obfuscation}{6}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Anti-Reverse Engineering}{6}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Anti-Debugging}{6}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}Anti-VM Detection}{6}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Patch Detection (Anti-Tamper)}{6}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Code Virtualization}{7}{section.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces MicroVM virtualization architecture: LLVM IR is lifted to custom bytecode through the Lifter module and executed at runtime by the embedded interpreter.}}{7}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:microvm}{{6}{7}{MicroVM virtualization architecture: LLVM IR is lifted to custom bytecode through the Lifter module and executed at runtime by the embedded interpreter}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}MicroVM Instruction Set Architecture}{7}{subsection.8.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces MicroVM Instruction Set Architecture}}{7}{table.caption.7}\protected@file@percent }
+\newlabel{tab:isa}{{I}{7}{MicroVM Instruction Set Architecture}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}IR-to-Bytecode Lifter}{7}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-C}}Interpreter Stub}{7}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Experimental Evaluation}{7}{section.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-A}}Experimental Setup}{7}{subsection.9.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Benchmark Programs and Characteristics}}{7}{table.caption.8}\protected@file@percent }
+\newlabel{tab:benchmarks}{{II}{7}{Benchmark Programs and Characteristics}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-B}}Resistance Score Evaluation}{7}{subsection.9.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Resistance Score Weight Assignment}}{7}{table.caption.9}\protected@file@percent }
+\newlabel{tab:weights}{{III}{7}{Resistance Score Weight Assignment}{table.caption.9}{}}
+\citation{mccabe1976complexity}
+\citation{shoshitaishvili2016angr}
+\citation{saudel2015triton}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Resistance scores across five protection levels, demonstrating progressive security hardening from 15/100 (Level 1) to 100/100 (Level 5).}}{8}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:scores}{{7}{8}{Resistance scores across five protection levels, demonstrating progressive security hardening from 15/100 (Level 1) to 100/100 (Level 5)}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-C}}Performance Overhead Analysis}{8}{subsection.9.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Compilation time, binary size, and runtime overhead analysis across five protection levels.}}{8}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:performance}{{8}{8}{Compilation time, binary size, and runtime overhead analysis across five protection levels}{figure.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Detailed Performance Results (Average Across Benchmarks)}}{8}{table.caption.12}\protected@file@percent }
+\newlabel{tab:results}{{IV}{8}{Detailed Performance Results (Average Across Benchmarks)}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-D}}Security Analysis}{8}{subsection.9.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IX-D}1}Cyclomatic Complexity}{8}{subsubsection.9.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Cyclomatic Complexity Increase}}{8}{table.caption.13}\protected@file@percent }
+\newlabel{tab:complexity}{{V}{8}{Cyclomatic Complexity Increase}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IX-D}2}String Recovery Analysis}{8}{subsubsection.9.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces String Recovery Results}}{8}{table.caption.14}\protected@file@percent }
+\newlabel{tab:strings}{{VI}{8}{String Recovery Results}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IX-D}3}Binary Entropy Analysis}{8}{subsubsection.9.4.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Binary Entropy Analysis (hello.c)}}{8}{table.caption.15}\protected@file@percent }
+\newlabel{tab:entropy}{{VII}{8}{Binary Entropy Analysis (hello.c)}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {X}Discussion and Limitations}{8}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {X-A}}Threat Model}{8}{subsection.10.1}\protected@file@percent }
+\citation{shoshitaishvili2016angr}
+\citation{saudel2015triton}
+\citation{cadar2008klee}
+\bibcite{collberg1997taxonomy}{1}
+\bibcite{lattner2004llvm}{2}
+\bibcite{junod2015obfuscator}{3}
+\bibcite{collberg2012tigress}{4}
+\bibcite{wang2001software}{5}
+\bibcite{collberg1998manufacturing}{6}
+\bibcite{laszlo2009obfuscating}{7}
+\bibcite{zhou2007information}{8}
+\bibcite{barak2001possibility}{9}
+\bibcite{goldwasser2007best}{10}
+\bibcite{eagle2011ida}{11}
+\bibcite{ghidra2019nsa}{12}
+\bibcite{kvroustek2017retdec}{13}
+\bibcite{banescu2016code}{14}
+\bibcite{naville2019hikari}{15}
+\bibcite{vmprotect2023}{16}
+\bibcite{themida2023}{17}
+\bibcite{rolles2009unpacking}{18}
+\bibcite{kinder2012static}{19}
+\bibcite{moser2007limits}{20}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {X-B}}Limitations}{9}{subsection.10.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {XI}Conclusion and Future Work}{9}{section.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {XI-A}}Future Work}{9}{subsection.11.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{9}{section*.16}\protected@file@percent }
+\bibcite{sharif2008impeding}{21}
+\bibcite{eyrolles2016obfuscation}{22}
+\bibcite{chen2008towards}{23}
+\bibcite{mccabe1976complexity}{24}
+\bibcite{raffetseder2007detecting}{25}
+\bibcite{shoshitaishvili2016angr}{26}
+\bibcite{saudel2015triton}{27}
+\bibcite{cadar2008klee}{28}
+\bibcite{bsa2018global}{29}
+\gdef \@abspage@last{10}
